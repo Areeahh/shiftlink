@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #f6f8ff;
+  color: #1f2547;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Pretty text selection */
+::selection {
+  background: #c7d2fe;
+  color: #1f2547;
+}
+
+@layer components {
+  /* Gradient text (violet -> pink) used for highlight words */
+  .text-gradient {
+    background: linear-gradient(90deg, #4f46e5, #a855f7, #ec4899, #4f46e5);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  /* Main button: soft indigo gradient */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-3.5 text-sm font-bold uppercase tracking-wide text-white shadow-glow transition-all duration-300;
+    background-image: linear-gradient(135deg, #4f46e5 0%, #7c6cf5 60%, #8b9cff 100%);
+  }
+  .btn-primary:hover {
+    @apply -translate-y-0.5;
+    box-shadow: 0 16px 36px -8px rgba(99, 102, 241, 0.65);
+  }
+  .btn-primary:disabled {
+    @apply cursor-not-allowed opacity-60;
+  }
+
+  /* Outline button */
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl border-2 border-indigo-200 bg-white/70 px-6 py-3.5 text-sm font-bold uppercase tracking-wide text-indigo-700 transition-all duration-300 hover:-translate-y-0.5 hover:border-indigo-400 hover:bg-white;
+  }
+
+  .card {
+    @apply rounded-3xl border border-white bg-white shadow-card;
+  }
+
+  .input {
+    @apply w-full rounded-2xl border border-indigo-100 bg-white px-4 py-3 text-sm text-ink outline-none transition placeholder:text-ink-faint focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100;
+  }
+
+  .label {
+    @apply mb-1.5 block text-xs font-bold uppercase tracking-wide text-ink-soft;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-600;
+  }
+
+  .section-title {
+    @apply font-extrabold tracking-tight text-ink;
+  }
+}
+
+/* Hide scrollbars on horizontal sliders but keep scrolling */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Slider (range input) styling */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 9999px;
+  background: #e0e7ff;
+  outline: none;
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #4f46e5, #8b9cff);
+  border: 3px solid white;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.5);
+  cursor: pointer;
+}
+input[type='range']::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #6366f1;
+  border: 3px solid white;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.5);
+  cursor: pointer;
+}
