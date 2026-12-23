@@ -129,22 +129,9 @@ export default function LoginPage() {
             {loading ? 'Please wait...' : 'Log in'} <ArrowRight size={16} />
           </button>
 
-          <div className="relative text-center">
-            <span className="relative z-10 bg-white px-3 text-xs font-semibold text-ink-faint">
-              or try a demo account
-            </span>
-            <span className="absolute inset-x-0 top-1/2 border-t border-indigo-100" />
-          </div>
+         
 
-          <div className="grid grid-cols-2 gap-3">
-            <button type="button" onClick={() => demo('worker')} className="btn-outline !px-3 !py-3 !text-xs">
-              Demo worker
-            </button>
-            <button type="button" onClick={() => demo('business')} className="btn-outline !px-3 !py-3 !text-xs">
-              Demo business
-            </button>
-          </div>
-
+          
           <p className="text-center text-sm text-ink-soft">
             New here?{' '}
             <Link href="/signup" className="font-bold text-indigo-600 hover:underline">
